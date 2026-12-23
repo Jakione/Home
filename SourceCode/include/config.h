@@ -51,6 +51,7 @@ constexpr uint32_t GPS_FIX_MAX_WAIT_MS    = 180000; // 3m -> Safety Deep Sleep w
 constexpr uint32_t PORTAL_TIMEOUT_MS      = 120000; // 120s -> Exit USB Portal
 constexpr uint32_t CALIBRATION_TIME_MS    = 15000;  // 15s -> 2D Magnetometer Calibration
 constexpr uint32_t UI_REFRESH_INTERVAL_MS = 100;    // 10 Hz OLED refresh
+constexpr uint32_t GPS_BLINK_INTERVAL_MS  = 500;    // 1 Hz blink while searching for GPS fix
 
 // ============================================================================
 // USB Serial Configuration

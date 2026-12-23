@@ -59,7 +59,13 @@ void DisplayUI::renderWelcomeScreen() {
 void DisplayUI::renderNavigation(const NavData& nav, uint8_t batteryPct) {
     _display.clearDisplay();
 
-    // Battery icon only (top-right)
+    // Satellite icon (top-right, left of battery): blinks while searching, solid when fixed
+    bool showSatellite = nav.hasGpsFix || (((millis() / GPS_BLINK_INTERVAL_MS) % 2) == 0);
+    if (showSatellite) {
+        drawSatelliteIcon(94, 2);
+    }
+
+    // Battery icon (top-right)
     drawBatteryIcon(106, 2, batteryPct);
 
     // Enlarged compass ring & rotating arrow using full height on the left half
@@ -69,6 +75,20 @@ void DisplayUI::renderNavigation(const NavData& nav, uint8_t batteryPct) {
     drawDistanceInfo(nav);
 
     _display.display();
+}
+
+void DisplayUI::drawSatelliteIcon(int16_t x, int16_t y) {
+    // 7x7 minimal stylized satellite (solar panels, body, signal dot)
+    static const uint8_t SATELLITE_BMP[] PROGMEM = {
+        0x60,  // .##....
+        0xC0,  // ##.....
+        0x38,  // ..###..
+        0x38,  // ..###..
+        0x38,  // ..###..
+        0x86,  // #....##
+        0x4C   // .#..##.
+    };
+    _display.drawBitmap(x, y, SATELLITE_BMP, 7, 7, SSD1306_WHITE);
 }
 
 void DisplayUI::drawBatteryIcon(int16_t x, int16_t y, uint8_t pct) {

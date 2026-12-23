@@ -20,6 +20,7 @@ public:
 private:
     Adafruit_SSD1306 _display;
 
+    void drawSatelliteIcon(int16_t x, int16_t y);
     void drawBatteryIcon(int16_t x, int16_t y, uint8_t pct);
     void drawRetroArrow(int16_t cx, int16_t cy, float angleDeg);
     void drawDistanceInfo(const NavData& nav);
